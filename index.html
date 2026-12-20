@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Горизонтальный таймлайн экономики СМИ и развития рекламы в пяти странах, 1455–2000.">
+<title>Экономика СМИ и развитие рекламы — таймлайн</title>
+<link rel="stylesheet" href="style.css?v=4">
+<script defer src="data.js"></script>
+<script defer src="app.js?v=4"></script>
+</head>
+<body>
+<main class="page">
+ <header class="page-header">
+  <div>
+   <div class="subject">История журналистики</div>
+   <h1>Экономика СМИ и развитие рекламы</h1>
+   <p>Собственность, доходы, цены, конкуренция и реклама в пяти странах</p>
+  </div>
+  <div class="header-years"><span>1455 — 2000</span><small>Новое и Новейшее время</small></div>
+ </header>
+ <section class="timeline-section" aria-label="Интерактивная горизонтальная шкала времени">
+  <h2 class="presentation-title">Экономика СМИ и развитие рекламы</h2>
+  <div class="timeline-header">
+   <div class="country-filters" id="country-filters" aria-label="Фильтр по странам"></div>
+   <div class="timeline-header-actions">
+    <span class="event-count" id="event-count"></span>
+    <button id="fullscreen-toggle" class="fullscreen-button" type="button" aria-pressed="false" title="Открыть в полноэкранном режиме">
+     <span class="fullscreen-icon" aria-hidden="true"></span><span id="fullscreen-label">На весь экран</span>
+    </button>
+   </div>
+  </div>
+  <div class="timeline-panel">
+   <div class="toolbar">
+    <div class="range-tabs" aria-label="Периоды">
+     <button type="button" class="range-button active" data-range="all" aria-pressed="true">Вся история</button>
+     <button type="button" class="range-button" data-range="modern" aria-pressed="false">Новое время</button>
+     <button type="button" class="range-button" data-range="recent" aria-pressed="false">Новейшее время</button>
+    </div>
+    <div class="phase-controls" id="phase-controls" aria-label="Этапы развития медиарынка"></div>
+    <div class="zoom-controls" aria-label="Масштаб шкалы">
+     <button id="zoom-out" type="button" class="zoom-button" aria-label="Уменьшить масштаб">−</button>
+     <input id="zoom" type="range" min="0" max="100" step="1" value="0" aria-label="Масштаб времени">
+     <button id="zoom-in" type="button" class="zoom-button" aria-label="Увеличить масштаб">+</button>
+     <span id="zoom-value" class="zoom-value">1×</span>
+    </div>
+   </div>
+   <div class="timeline-body">
+    <div id="country-rail" class="country-rail" aria-hidden="true"></div>
+   <div class="timeline-viewport" id="viewport" tabindex="0" role="region" aria-label="Шкала времени. Перетаскивайте для прокрутки, используйте кнопки плюс и минус для масштаба.">
+    <div class="timeline-world" id="world">
+     <div id="grid" class="grid" aria-hidden="true"></div>
+     <div id="markers" class="markers"></div>
+     <div id="labels" class="labels"></div>
+     <div id="empty" class="empty" hidden>Выберите хотя бы одну страну</div>
+    </div>
+   </div>
+   </div>
+   <div class="navigator">
+    <span class="navigator-year">1455</span>
+    <div id="overview" class="overview" role="slider" tabindex="0" aria-label="Положение видимой области на общей шкале" aria-valuemin="1455" aria-valuemax="2000" aria-valuenow="1455">
+     <div id="overview-points" class="overview-points"></div>
+     <div id="overview-window" class="overview-window"></div>
+    </div>
+    <span class="navigator-year">2000</span>
+   </div>
+   <div class="timeline-footer">
+    <span id="visible-range">1455–2000 гг.</span>
+    <span class="desktop-hint">Нажмите на этап или событие · перетаскивание — прокрутка · колесо — масштаб</span>
+    <span class="mobile-hint">Свайп по шкале — прокрутка · +/− — масштаб · точка — подробности</span>
+   </div>
+  </div>
+ </section>
+ <section class="comparison" id="compare">
+  <div class="comparison-heading">
+   <div><h2>Сравнение по странам</h2><p>Изменения собственности, источников дохода и рекламного рынка.</p></div>
+  </div>
+  <div class="table-wrap">
+   <table role="table">
+    <thead role="rowgroup"><tr role="row"><th role="columnheader">Страна</th><th role="columnheader">Новое время <small>середина XV века — 1918</small></th><th role="columnheader">Новейшее время <small>1919 — 2000</small></th></tr></thead>
+    <tbody id="comparison" role="rowgroup"></tbody>
+   </table>
+  </div>
+ </section>
+</main>
+<dialog id="event-dialog" aria-label="Подробности события">
+ <button class="dialog-close" id="dialog-close" aria-label="Закрыть" type="button">×</button>
+ <div id="dialog-content"></div>
+</dialog>
+</body>
+</html>
